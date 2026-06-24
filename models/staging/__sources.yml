@@ -1,0 +1,51 @@
+version: 2
+
+sources:
+  - name: tpch_raw
+    database: SNOWFLAKE_SAMPLE_DATA
+    schema: TPCH_SF1
+
+    tables:
+
+      - name: customer
+        description: Customer master table
+        columns:
+          - name: C_CUSTKEY
+            tests: [not_null, unique]
+          - name: C_MKTSEGMENT
+            tests:
+              - accepted_values:
+                  values: ['AUTOMOBILE','BUILDING','FURNITURE','MACHINERY','HOUSEHOLD']
+
+      - name: orders
+        description: Orders table
+        loaded_at_field: O_ORDERDATE
+
+        freshness:
+          warn_after: {count: 365, period: day}
+          error_after: {count: 730, period: day}
+
+        columns:
+          - name: O_ORDERKEY
+            tests: [not_null, unique]
+          - name: O_ORDERSTATUS
+            tests:
+              - accepted_values:
+                  values: ['O','F','P']
+
+      - name: lineitem
+        description: Line items table
+        tests:
+          - dbt_utils.unique_combination_of_columns:
+              combination_of_columns: [L_ORDERKEY, L_LINENUMBER]
+
+        columns:
+          - name: L_ORDERKEY
+            tests: [not_null]
+          - name: L_DISCOUNT
+
+      - name: part
+        description: Part table
+        columns:
+          - name: P_PARTKEY
+            tests: [not_null, unique]
