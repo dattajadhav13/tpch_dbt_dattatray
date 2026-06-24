@@ -19,15 +19,13 @@ Try running the following commands:
 
 ## dbt build output
 
-# dbt build
-
 <img width="737" height="398" alt="image" src="https://github.com/user-attachments/assets/e0ad2b6e-7385-4f4b-80f6-34065810085c" />
 
-## dbt docs lineage 
-## DAG showing lineage [source → staging → intermediate → marts flow]
+#### dbt docs lineage 
+#### DAG showing lineage [source → staging → intermediate → marts flow]
 
-# dbt docs generate
-# dbt docs serve
+#### dbt docs generate
+#### dbt docs serve
 
 <img width="752" height="403" alt="image" src="https://github.com/user-attachments/assets/a3e67eb7-5e5c-47b3-b1a4-79d9b7739235" />
 
